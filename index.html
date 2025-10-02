@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Libro Interactivo con Subida de Imágenes</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="book-container">
+        <div class="book" id="book">
+            <!-- Portada del libro -->
+            <div class="cover" id="cover">
+                <h1>Mi Libro Interactivo</h1>
+                <p>Crea tu historia con tus propias imágenes</p>
+                <div class="click-indicator">Haz clic para abrir</div>
+            </div>
+            
+            <!-- Contenedor de páginas -->
+            <div class="pages-container" id="pages-container">
+                <!-- Áreas de navegación -->
+                <div class="page-nav-area prev-area" id="prev-area"></div>
+                <div class="page-nav-area next-area" id="next-area"></div>
+                
+                <!-- Indicadores visuales -->
+                <div class="nav-hint prev-hint">‹</div>
+                <div class="nav-hint next-hint">›</div>
+                
+                <!-- Controles de música -->
+                <div class="music-controls">
+                    <button class="music-btn" id="play-btn">▶</button>
+                    <button class="music-btn" id="pause-btn">❚❚</button>
+                    <button class="music-btn" id="stop-btn">■</button>
+                    <div class="music-info" id="music-info">Música: Desactivada</div>
+                </div>
+                
+                <!-- Página 1 - Texto normal -->
+                <div class="page active" id="page1">
+                    <div class="page-content">
+                        <h2>Capítulo 1: El Descubrimiento</h2>
+                        <p>Había una vez, en un lejano reino, un libro mágico que contenía los secretos del universo. Este libro no era como los demás, pues sus páginas cobraban vida al ser tocadas.</p>
+                        <p>El protagonista de nuestra historia, un joven aprendiz de mago, descubrió este libro en la biblioteca olvidada del castillo.</p>
+                        <p style="margin-top: 15px; font-style: italic; color: #666; font-size: 0.9rem;">Toca los lados de la página para navegar</p>
+                    </div>
+                    <div class="page-number">1</div>
+                </div>
+                
+                <!-- Página 2 - Upload de imagen -->
+                <div class="page" id="page2">
+                    <div class="page-content">
+                        <h2>Agrega tu Personaje</h2>
+                        <p>Sube una imagen que represente al protagonista de tu historia:</p>
+                        <div class="upload-container">
+                            <div class="upload-area" id="upload-area-2">
+                                <div class="upload-icon">📷</div>
+                                <div class="upload-text">Haz clic o arrastra una imagen aquí</div>
+                                <input type="file" class="file-input" id="file-input-2" accept="image/*">
+                            </div>
+                            <div class="preview-container" id="preview-2">
+                                <img class="preview-image" id="preview-image-2">
+                                <button class="upload-btn" id="upload-btn-2">Guardar Personaje</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="page-number">2</div>
+                </div>
+                
+                <!-- Página 3 - Upload de imagen -->
+                <div class="page" id="page3">
+                    <div class="page-content">
+                        <h2>Agrega tu Escenario</h2>
+                        <p>Sube una imagen del lugar donde ocurrirá la aventura:</p>
+                        <div class="upload-container">
+                            <div class="upload-area" id="upload-area-3">
+                                <div class="upload-icon">🏞️</div>
+                                <div class="upload-text">Haz clic o arrastra una imagen aquí</div>
+                                <input type="file" class="file-input" id="file-input-3" accept="image/*">
+                            </div>
+                            <div class="preview-container" id="preview-3">
+                                <img class="preview-image" id="preview-image-3">
+                                <button class="upload-btn" id="upload-btn-3">Guardar Escenario</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="page-number">3</div>
+                </div>
+                
+                <!-- Página 4 - Upload de imagen -->
+                <div class="page" id="page4">
+                    <div class="page-content">
+                        <h2>Agrega un Objeto Mágico</h2>
+                        <p>Sube una imagen de un objeto especial para tu historia:</p>
+                        <div class="upload-container">
+                            <div class="upload-area" id="upload-area-4">
+                                <div class="upload-icon">🔮</div>
+                                <div class="upload-text">Haz clic o arrastra una imagen aquí</div>
+                                <input type="file" class="file-input" id="file-input-4" accept="image/*">
+                            </div>
+                            <div class="preview-container" id="preview-4">
+                                <img class="preview-image" id="preview-image-4">
+                                <button class="upload-btn" id="upload-btn-4">Guardar Objeto</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="page-number">4</div>
+                </div>
+                
+                <!-- Página 5 - Resumen con todas las imágenes -->
+                <div class="page" id="page5">
+                    <div class="page-content">
+                        <h2>Tu Historia Personalizada</h2>
+                        <p>Aquí está tu aventura única con las imágenes que seleccionaste:</p>
+                        <div class="preview-container" style="display: flex; flex-direction: row; gap: 20px;">
+                            <div class="selected-image-container">
+                                <img class="preview-image" id="final-character">
+                                <p>Tu personaje</p>
+                            </div>
+                            <div class="selected-image-container">
+                                <img class="preview-image" id="final-scene">
+                                <p>Tu escenario</p>
+                            </div>
+                            <div class="selected-image-container">
+                                <img class="preview-image" id="final-object">
+                                <p>Tu objeto mágico</p>
+                            </div>
+                        </div>
+                        <p style="margin-top: 15px; font-style: italic; color: #666; font-size: 0.9rem;">Toca el lado derecho para cerrar el libro</p>
+                    </div>
+                    <div class="page-number">5</div>
+                </div>
+                
+                <!-- Botones de navegación (ocultos) -->
+                <button class="flip-btn prev-btn" id="prev-btn">‹</button>
+                <button class="flip-btn next-btn" id="next-btn">›</button>
+                <button class="close-btn" id="close-btn">✕</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Elementos de audio para cada página -->
+    <audio id="music-page1" loop>
+        <source src="https://assets.mixkit.co/music/preview/mixkit-driving-ambition-32.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="music-page2" loop>
+        <source src="https://assets.mixkit.co/music/preview/mixkit-mysterious-forest-583.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="music-page3" loop>
+        <source src="https://assets.mixkit.co/music/preview/mixkit-epic-adventure-11.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="music-page4" loop>
+        <source src="https://assets.mixkit.co/music/preview/mixkit-a-very-happy-christmas-897.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="script.js"></script>
+</body>
+</html>
